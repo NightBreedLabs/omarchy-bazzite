@@ -65,7 +65,7 @@ local inactive_border_color = "rgba(414868aa)"
 hl.config({
     general = {
         gaps_in                 = 4,
-        gaps_out                = 16,
+        gaps_out                = 4,
         border_size             = 2,
         resize_on_border        = true,
         extend_border_grab_area = 8,
