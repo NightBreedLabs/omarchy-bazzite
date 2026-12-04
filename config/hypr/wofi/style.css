@@ -1,0 +1,44 @@
+window {
+  margin: 0px;
+  border: 2px solid #7aa2f7;
+  background-color: #1a1b26;
+  border-radius: 0px;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+#input {
+  margin: 8px;
+  padding: 8px 10px;
+  border: 1px solid #414868;
+  color: #c0caf5;
+  background-color: #13141c;
+  border-radius: 0px;
+}
+
+#inner-box {
+  margin: 4px 8px 8px 8px;
+  background-color: #1a1b26;
+}
+
+#outer-box {
+  background-color: #1a1b26;
+}
+
+#scroll {
+  margin: 0px;
+}
+
+#text {
+  margin: 4px 8px;
+  color: #a9b1d6;
+}
+
+#entry:selected {
+  background-color: #292e42;
+}
+
+#entry:selected #text {
+  color: #7aa2f7;
+  font-weight: bold;
+}
