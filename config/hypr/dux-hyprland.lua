@@ -26,6 +26,7 @@ local fileManager = "dolphin"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
+    hl.exec_cmd("systemctl --user start dux-session.target")
     hl.exec_cmd("/usr/libexec/pam_kwallet_init")
     hl.exec_cmd("/usr/bin/kwalletd6")
     hl.exec_cmd("wl-paste --watch cliphist store")
