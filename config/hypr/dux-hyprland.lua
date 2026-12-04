@@ -32,7 +32,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/bin/xembedsniproxy")
     hl.exec_cmd("dms run")
     hl.exec_cmd("dcal run --session --hidden")
-    hl.exec_cmd("sleep 1 && systemctl --user start xdg-desktop-autostart.target")
+    hl.exec_cmd("sleep 1 && ~/.local/bin/dux-autostart")
 end)
 
 -----------------------------
