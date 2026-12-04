@@ -25,13 +25,14 @@ local fileManager = "dolphin"
 -----------------
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("/usr/libexec/pam_kwallet_init")
     hl.exec_cmd("/usr/bin/kwalletd6")
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("/usr/bin/xembedsniproxy")
     hl.exec_cmd("dms run")
     hl.exec_cmd("dcal run --session --hidden")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("sleep 1 && systemctl --user start xdg-desktop-autostart.target")
 end)
 
 -----------------------------
