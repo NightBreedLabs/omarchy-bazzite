@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Omarchy Radio
+Comment=Always-on music streams from radio.omarchy.org
+Exec=xdg-open https://radio.omarchy.org
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Music;
+StartupNotify=false

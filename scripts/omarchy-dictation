@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Omarchy-style dictation dispatcher for Bazzite/Fedora
+# Supports: voxtype, hex, superwhisper (configured in ~/.config/omarchy/defaults/dictation)
+
+STATE_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/defaults/dictation"
+ACTION="${1:-toggle}"
+BACKEND=""
+
+if [[ -f "$STATE_FILE" ]]; then
+  BACKEND="$(head -n1 "$STATE_FILE" | tr -d '[:space:]')"
+fi
+
+if [[ -z "$BACKEND" ]]; then
+  for candidate in voxtype hex superwhisper; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      BACKEND="$candidate"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$BACKEND" ]]; then
+  notify-send "Omarchy Dictation" "No dictation backend installed (voxtype, hex, or superwhisper)." 2>/dev/null || true
+  exit 1
+fi
+
+case "$BACKEND" in
+  voxtype)
+    exec voxtype "$ACTION"
+    ;;
+  hex)
+    exec hex "$ACTION"
+    ;;
+  superwhisper)
+    exec superwhisper "$ACTION"
+    ;;
+  *)
+    if command -v "omarchy-dictation-$BACKEND" >/dev/null 2>&1; then
+      exec "omarchy-dictation-$BACKEND" "$ACTION"
+    fi
+    exit 1
+    ;;
+esac
